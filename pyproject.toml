@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "honest-backtest"
+version = "0.1.0"
+description = "Deflated Sharpe, probability of backtest overfitting, and leak-free time-series splits"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Robert Birch" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[tool.setuptools]
+packages = ["honest_backtest"]

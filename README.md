@@ -1,5 +1,7 @@
 # honest-backtest
 
+![tests](https://github.com/robertbirch2004-dot/honest-backtest/actions/workflows/tests.yml/badge.svg)
+
 Small, dependency-light (NumPy only) tools for answering one question:
 **is this backtest result real, or did I just try enough things that one looked good?**
 
@@ -55,6 +57,9 @@ the splitters are checked for leakage, and PBO is checked on noise and on a plan
 
 - `probability_of_backtest_overfitting` is noisy. On pure noise (756 x 200) it averaged 0.54
   over 30 seeds but ranged 0.27 to 0.86. Treat one number as a signal, not a verdict.
+- The deflated Sharpe on pure noise also varies run to run. It averages near 0.5 over many
+  runs (0.51 for best-of-5, 0.49 for best-of-200, 300 runs each), but a single run can land
+  anywhere around that, for example 0.35.
 - DSR needs an honest `n_trials`. If you do not count the variants you discarded, it cannot help you.
 - Sharpe-based tests assume returns are roughly stationary. They do not fix a bad strategy
   definition, survivorship bias, or unrealistic fill assumptions.
